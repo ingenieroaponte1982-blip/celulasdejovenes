@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganemos 1+ - Comunidad de Jóvenes Cristianos</title>
+    <!-- Incluye Tailwind CSS para un estilo moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos de Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4b0082, #8a2be2, #00bfff);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            min-height: 100vh;
+            color: #fff;
+        }
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #ff8c00, #ffc94d);
+            color: #4b0082;
+            font-weight: 700;
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        .input-field {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .chat-message {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .chat-message-own {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .tab-btn.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            border-bottom: 2px solid #ffc94d;
+        }
+        /* Estilos del carrusel */
+        .video-carousel {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .video-item {
+            scroll-snap-align: center;
+            min-width: 90%;
+            transition: transform 0.3s ease;
+        }
+        .video-item:hover {
+            transform: scale(1.05);
+        }
+        @media (min-width: 768px) {
+            .video-item {
+                min-width: 45%;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Encabezado de la página -->
+    <header class="text-center mb-10">
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight drop-shadow-lg">Ganemos 1+</h1>
+        <p class="text-lg md:text-2xl mt-2 text-white/80 font-semibold drop-shadow-md">Conectando jóvenes a través de la fe y el propósito.</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto">
+        <!-- Tarjeta principal con pestañas de navegación -->
+        <div class="glass-card rounded-3xl p-6 lg:p-8">
+            <!-- Pestañas de navegación -->
+            <nav class="flex justify-around bg-white/10 rounded-2xl p-2 mb-6 shadow-inner">
+                <button id="tab-surveys" class="tab-btn p-3 px-4 flex-1 text-center rounded-xl transition-all duration-300 active">
+                    <i data-lucide="clipboard-list" class="inline-block mr-2"></i>Conexión
+                </button>
+                <button id="tab-trivia" class="tab-btn p-3 px-4 flex-1 text-center rounded-xl transition-all duration-300">
+                    <i data-lucide="puzzle" class="inline-block mr-2"></i>Crecimiento
+                </button>
+                <button id="tab-testimonials" class="tab-btn p-3 px-4 flex-1 text-center rounded-xl transition-all duration-300">
+                    <i data-lucide="award" class="inline-block mr-2"></i>Impacto
+                </button>
+                <button id="tab-chat" class="tab-btn p-3 px-4 flex-1 text-center rounded-xl transition-all duration-300">
+                    <i data-lucide="message-square" class="inline-block mr-2"></i>Comunidad
+                </button>
+                <button id="tab-media" class="tab-btn p-3 px-4 flex-1 text-center rounded-xl transition-all duration-300">
+                    <i data-lucide="play-circle" class="inline-block mr-2"></i>Inspiración
+                </button>
+            </nav>
+
+            <!-- Contenedor de las secciones -->
+            <div id="content-container">
+                <!-- La sección de Conexión (Encuestas) se muestra por defecto -->
+                <section id="surveys-section" class="content-section">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="clipboard-list"></i> ¿Nos Conectamos?
+                    </h2>
+                    <p class="mb-4 text-white/80">
+                        Queremos entenderte y apoyarte. Participa en nuestras encuestas para que podamos conocer tu corazón y tu perspectiva.
+                    </p>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <button id="show-christian-survey" class="btn-primary rounded-xl p-4 text-left shadow-lg transition-transform transform hover:scale-105 flex-1">
+                            <h3 class="font-bold text-xl">Para los que seguimos a Jesús</h3>
+                            <p class="mt-1 text-sm text-black/70">Tu perspectiva sobre la fe y la vida diaria.</p>
+                        </button>
+                        <button id="show-non-christian-survey" class="btn-primary rounded-xl p-4 text-left shadow-lg transition-transform transform hover:scale-105 flex-1">
+                            <h3 class="font-bold text-xl">Para los que buscan respuestas</h3>
+                            <p class="mt-1 text-sm text-black/70">Tus pensamientos sobre Dios y la vida.</p>
+                        </button>
+                    </div>
+                    <div id="survey-content" class="mt-6 hidden p-4 glass-card rounded-lg text-white">
+                        <!-- El contenido de la encuesta se inyectará aquí -->
+                    </div>
+                </section>
+
+                <!-- Sección de Crecimiento (Trivia) -->
+                <section id="trivia-section" class="content-section hidden">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="puzzle"></i> Crecimiento en la Palabra
+                    </h2>
+                    <p class="mb-4 text-white/80">
+                        ¡Pon a prueba tu conocimiento de la Biblia y crece en la fe de forma divertida!
+                    </p>
+                    <div id="trivia-game" class="bg-white/10 rounded-xl p-6 shadow-md">
+                        <p class="text-center font-bold text-lg mb-4">Empecemos la trivia</p>
+                        <button id="start-trivia" class="btn-primary w-full p-3 rounded-lg shadow-md transition-transform transform hover:scale-105">
+                            Empezar Trivia
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Sección de Impacto (Testimonios) -->
+                <section id="testimonials-section" class="content-section hidden">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="award"></i> Historias de Impacto
+                    </h2>
+                    <p class="mb-4 text-white/80">
+                        Tu historia puede ser la luz que otra persona necesita. Comparte cómo Dios ha obrado en tu vida.
+                    </p>
+                    <div class="bg-white/10 rounded-xl p-6 shadow-md">
+                        <button id="share-testimony" class="btn-primary w-full p-3 rounded-lg shadow-md transition-transform transform hover:scale-105">
+                            Compartir mi Testimonio
+                        </button>
+                        <div id="testimony-form" class="mt-4 hidden">
+                            <textarea id="testimony-text" class="input-field w-full rounded-lg p-2 text-white" rows="4" placeholder="Escribe tu historia aquí..."></textarea>
+                            <button id="submit-testimony" class="btn-primary w-full mt-2 p-3 rounded-lg">Publicar</button>
+                        </div>
+                    </div>
+                    <div id="testimonials-list" class="mt-4 max-h-64 overflow-y-auto pr-2">
+                        <!-- Los testimonios se cargarán aquí -->
+                    </div>
+                </section>
+
+                <!-- Sección de Comunidad (Chat) -->
+                <section id="chat-section" class="content-section hidden">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="message-square"></i> Espacio de Comunidad
+                    </h2>
+                    <p class="mb-4 text-white/80">
+                        Un lugar seguro para compartir tus dudas, alegrías y desafíos. No estás solo en tu fe.
+                    </p>
+                    <div id="chat-messages" class="flex flex-col gap-3 h-64 overflow-y-auto mb-4 p-2 pr-4 bg-white/5 rounded-xl">
+                        <!-- Los mensajes del chat se inyectarán aquí -->
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="chat-input" class="input-field w-full rounded-lg p-3 text-white placeholder:text-white/70" placeholder="Escribe un mensaje...">
+                        <button id="send-chat" class="btn-primary p-3 rounded-lg flex items-center justify-center">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                    <!-- Se muestra el ID de usuario completo para que el administrador pueda darle seguimiento -->
+                    <div class="text-sm text-center text-white/60 mt-2">
+                        Tu ID de usuario para chat es: <span id="userIdDisplay" class="font-mono text-xs">Cargando...</span>
+                    </div>
+                </section>
+
+                <!-- Sección de Inspiración (Multimedia) -->
+                <section id="media-section" class="content-section hidden">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="play-circle"></i> Inspiración Visual
+                    </h2>
+                    <p class="mb-4 text-white/80">
+                        Disfruta de música, videos y mensajes que fortalecerán tu espíritu y te llenarán de esperanza.
+                    </p>
+                    <!-- Carrusel de videos -->
+                    <div class="relative">
+                        <div id="video-carousel" class="video-carousel flex overflow-x-auto gap-4 p-2 pb-4">
+                            <!-- Los videos se insertarán aquí dinámicamente -->
+                        </div>
+                        <!-- Botones de navegación del carrusel -->
+                        <button id="prev-video" class="absolute top-1/2 left-0 -translate-y-1/2 bg-white/20 p-2 rounded-full hidden md:block">
+                            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                        </button>
+                        <button id="next-video" class="absolute top-1/2 right-0 -translate-y-1/2 bg-white/20 p-2 rounded-full hidden md:block">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div class="text-sm text-center text-white/60 mt-4">
+                        <!-- Este mensaje aclara que solo el administrador puede añadir videos. -->
+                        Solo un administrador puede subir nuevos videos editando el código.
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Cita Bíblica del Día (sección independiente) -->
+        <div id="quote-section" class="glass-card rounded-2xl p-6 mt-6 max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold mb-2">Cita Bíblica del Día</h2>
+            <p id="bible-quote" class="text-white/80">Cargando...</p>
+        </div>
+
+    </main>
+
+    <!-- Modal para notificaciones -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full text-center text-black">
+            <h3 id="modal-title" class="font-bold text-xl mb-2"></h3>
+            <p id="modal-message" class="text-gray-700"></p>
+            <button id="close-modal" class="btn-primary mt-4 p-2 rounded-lg w-full">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Scripts de Firebase -->
+    <script type="module">
+        // Variables globales proporcionadas por el entorno de Canvas
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Importaciones de Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, addDoc, onSnapshot, collection, query, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let db, auth, userId;
+        const triviaQuestions = [
+            {
+                question: '¿Quién construyó el arca?',
+                options: ['Moisés', 'Abraham', 'Noé', 'David'],
+                answer: 'Noé'
+            },
+            {
+                question: '¿En qué ciudad nació Jesús?',
+                options: ['Jerusalén', 'Nazaret', 'Belén', 'Galilea'],
+                answer: 'Belén'
+            },
+            {
+                question: '¿Cuántos apóstoles tenía Jesús?',
+                options: ['10', '12', '7', '14'],
+                answer: '12'
+            }
+        ];
+
+        // URLs de videos para el carrusel
+        // NOTA: Esta lista de URLs está codificada en el código (hardcoded).
+        // Esto previene que los usuarios suban videos directamente, ya que solo un
+        // administrador (con acceso al código) puede modificar esta lista.
+        const videoUrls = [
+            "https://www.youtube.com/embed/dQw4w9WgXcQ?si=71E2uQ3K3wL8J-7R",
+            "https://www.youtube.com/embed/S_T6_y4-dO0?si=p89q6F6S_qQnFvFz",
+            "https://www.youtube.com/embed/L13oXk2H97Y?si=L4dD-1T9bM4yD_U0"
+        ];
+
+        // ----------------------------------------------------
+        // Utilidades de la interfaz
+        // ----------------------------------------------------
+        function showModal(title, message) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        document.getElementById('close-modal').addEventListener('click', () => {
+            document.getElementById('modal').classList.add('hidden');
+        });
+
+        function switchTab(tabId) {
+            // Oculta todas las secciones de contenido
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Desactiva todas las pestañas
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Muestra la sección seleccionada y activa la pestaña
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(`tab-${tabId.replace('-section', '')}`).classList.add('active');
+        }
+
+        // ----------------------------------------------------
+        // Lógica de Autenticación y Inicialización de Firebase
+        // ----------------------------------------------------
+        async function initializeFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        // Muestra el ID de usuario completo para poder darle seguimiento
+                        document.getElementById('userIdDisplay').innerText = userId;
+                        console.log('Usuario autenticado:', userId);
+                        setupChatListener();
+                        setupTestimonialsListener();
+                        lucide.createIcons();
+                    } else {
+                        console.log('Usuario no autenticado.');
+                        document.getElementById('userIdDisplay').innerText = 'Desconectado';
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error al inicializar Firebase:", error);
+                showModal("Error de Conexión", "No se pudo conectar a la base de datos. Algunas funciones podrían no estar disponibles.");
+            }
+        }
+
+        // ----------------------------------------------------
+        // Lógica de las Encuestas (Conexión)
+        // ----------------------------------------------------
+        const christianSurveyQuestions = [
+            { type: 'radio', question: '¿Qué significa para ti tener una relación personal con Jesús?', options: ['Seguir sus enseñanzas', 'Hablar con Él en oración', 'Sentir su presencia', 'Tenerlo como amigo y guía'] },
+            { type: 'textarea', question: '¿Cómo influye la Biblia en tus decisiones diarias?' },
+            { type: 'radio', question: '¿Qué tan importante es para ti tener amigos que compartan tu fe?', options: ['Muy importante', 'Algo importante', 'No tan importante', 'Irrelevante'] },
+            { type: 'textarea', question: '¿Qué esperanza o mensaje le darías a un joven que se siente frustrado o cansado de vivir una vida que honre a Dios?' }
+        ];
+
+        const nonChristianSurveyQuestions = [
+            { type: 'radio', question: '¿Tienes familia cristiana?', options: ['Sí', 'No', 'No estoy seguro/a'] },
+            { type: 'radio', question: '¿Qué piensas de la Biblia?', options: ['Es la Palabra de Dios y es verdad', 'Es un libro histórico y cultural', 'Es un libro de mitos y leyendas', 'No la conozco'] },
+            { type: 'textarea', question: '¿Quién es Jesús para ti?' },
+            { type: 'radio', question: 'Si tuvieras que decidir entre ser un influencer, famoso o cristiano, ¿qué decidirías?', options: ['Influencer', 'Famoso/a', 'Cristiano/a'] }
+        ];
+
+        function createSurveyForm(questions) {
+            let formHTML = `<form id="current-survey-form" class="flex flex-col gap-4">`;
+            questions.forEach((q, index) => {
+                formHTML += `<div class="p-3 bg-white/10 rounded-lg">`;
+                formHTML += `<p class="font-bold">${index + 1}. ${q.question}</p>`;
+                if (q.type === 'radio') {
+                    q.options.forEach((option) => {
+                        formHTML += `
+                            <label class="block mt-2">
+                                <input type="radio" name="q${index}" value="${option}" class="mr-2">
+                                ${option}
+                            </label>
+                        `;
+                    });
+                } else if (q.type === 'textarea') {
+                    formHTML += `<textarea name="q${index}" class="input-field w-full rounded-lg p-2 text-white mt-2" rows="3" placeholder="Escribe tu respuesta aquí..."></textarea>`;
+                }
+                formHTML += `</div>`;
+            });
+            formHTML += `<button type="submit" class="btn-primary p-3 rounded-lg w-full mt-4">Enviar Encuesta</button>`;
+            formHTML += `</form>`;
+            return formHTML;
+        }
+
+        const surveyContentEl = document.getElementById('survey-content');
+        const showChristianBtn = document.getElementById('show-christian-survey');
+        const showNonChristianBtn = document.getElementById('show-non-christian-survey');
+
+        showChristianBtn.addEventListener('click', () => {
+            surveyContentEl.innerHTML = createSurveyForm(christianSurveyQuestions);
+            surveyContentEl.classList.remove('hidden');
+        });
+
+        showNonChristianBtn.addEventListener('click', () => {
+            surveyContentEl.innerHTML = createSurveyForm(nonChristianSurveyQuestions);
+            surveyContentEl.classList.remove('hidden');
+        });
+
+        document.addEventListener('submit', async (e) => {
+            if (e.target && e.target.id === 'current-survey-form') {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const answers = {};
+                for (let [key, value] of formData.entries()) {
+                    answers[key] = value;
+                }
+
+                if (!userId) {
+                    showModal("Error", "No se puede enviar encuestas sin conexión.");
+                    return;
+                }
+
+                try {
+                    const surveysRef = collection(db, "artifacts", appId, "public", "data", "surveys");
+                    await addDoc(surveysRef, {
+                        userId: userId,
+                        answers: answers,
+                        timestamp: serverTimestamp()
+                    });
+                    showModal("Encuesta Enviada", "¡Gracias por participar! Tu opinión es muy valiosa.");
+                    surveyContentEl.classList.add('hidden');
+                } catch (error) {
+                    console.error("Error al guardar la encuesta:", error);
+                    showModal("Error", "Hubo un problema al guardar tu respuesta. Inténtalo de nuevo.");
+                }
+            }
+        });
+
+        // ----------------------------------------------------
+        // Lógica del Chat (Comunidad)
+        // ----------------------------------------------------
+        const chatInput = document.getElementById('chat-input');
+        const sendMessageBtn = document.getElementById('send-chat');
+        const chatMessagesEl = document.getElementById('chat-messages');
+
+        sendMessageBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        async function sendMessage() {
+            if (!userId) {
+                showModal("Error", "No se puede enviar mensajes sin conexión.");
+                return;
+            }
+            const messageText = chatInput.value.trim();
+            if (messageText) {
+                const chatRef = collection(db, "artifacts", appId, "public", "data", "chat");
+                try {
+                    await addDoc(chatRef, {
+                        // Se guarda el userId único para poder darle seguimiento
+                        userId: userId,
+                        text: messageText,
+                        timestamp: serverTimestamp(),
+                        // Se genera un tag de usuario para mostrarlo en el chat
+                        userTag: `Usuario #${userId.substring(0, 4)}`
+                    });
+                    chatInput.value = '';
+                } catch (e) {
+                    console.error("Error adding document: ", e);
+                    showModal("Error de chat", "No se pudo enviar el mensaje.");
+                }
+            }
+        }
+
+        function setupChatListener() {
+            // Se escucha en tiempo real todos los mensajes del chat
+            const q = query(collection(db, "artifacts", appId, "public", "data", "chat"));
+            onSnapshot(q, (snapshot) => {
+                const messages = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                // Ordenar en memoria por marca de tiempo para asegurar el orden correcto
+                messages.sort((a, b) => a.timestamp?.seconds - b.timestamp?.seconds);
+                chatMessagesEl.innerHTML = '';
+                messages.forEach(msg => {
+                    // Se determina si el mensaje es del usuario actual
+                    const isOwnMessage = msg.userId === userId;
+                    const messageClass = isOwnMessage ? 'self-end bg-white/20' : 'self-start bg-white/10';
+                    const messageEl = document.createElement('div');
+                    messageEl.className = `p-2 rounded-xl max-w-[80%] break-words ${messageClass}`;
+                    messageEl.innerHTML = `<p class="font-bold text-xs">${isOwnMessage ? 'Tú' : msg.userTag}</p><p class="text-sm">${msg.text}</p>`;
+                    chatMessagesEl.appendChild(messageEl);
+                });
+                chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+            });
+        }
+
+        // ----------------------------------------------------
+        // Lógica de Trivias (Crecimiento)
+        // ----------------------------------------------------
+        const triviaButton = document.getElementById('start-trivia');
+        const triviaGameEl = document.getElementById('trivia-game');
+        let currentTriviaIndex = 0;
+        let score = 0;
+        let timer;
+        const TIME_PER_QUESTION = 15; // segundos
+
+        triviaButton.addEventListener('click', startTrivia);
+
+        function startTrivia() {
+            currentTriviaIndex = 0;
+            score = 0;
+            triviaGameEl.innerHTML = `<p class="text-center text-lg font-bold">Cargando trivia...</p>`;
+            setTimeout(renderTriviaQuestion, 500); // Pequeño retraso para una mejor UX
+        }
+
+        function renderTriviaQuestion() {
+            if (currentTriviaIndex >= triviaQuestions.length) {
+                endTrivia();
+                return;
+            }
+
+            const q = triviaQuestions[currentTriviaIndex];
+            let questionHTML = `
+                <div class="p-4 bg-white/10 rounded-lg text-center">
+                    <p class="font-bold text-xl mb-4">${q.question}</p>
+                    <div id="trivia-timer" class="text-lg font-bold mb-4">Tiempo: ${TIME_PER_QUESTION}s</div>
+                    <div class="flex flex-col mt-4 gap-2">
+            `;
+            q.options.forEach(option => {
+                questionHTML += `<button class="trivia-option-btn btn-secondary p-2 rounded-lg text-left" data-answer="${option}">${option}</button>`;
+            });
+            questionHTML += `</div></div>`;
+            triviaGameEl.innerHTML = questionHTML;
+
+            // Iniciar temporizador
+            let timeLeft = TIME_PER_QUESTION;
+            const timerEl = document.getElementById('trivia-timer');
+            timer = setInterval(() => {
+                timeLeft--;
+                timerEl.innerText = `Tiempo: ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    handleTriviaAnswer({ target: { dataset: { answer: null } } }); // Respuesta incorrecta
+                }
+            }, 1000);
+
+            document.querySelectorAll('.trivia-option-btn').forEach(button => {
+                button.addEventListener('click', handleTriviaAnswer);
+            });
+        }
+
+        function handleTriviaAnswer(e) {
+            clearInterval(timer);
+            const userAnswer = e.target.dataset.answer;
+            const correctAnswer = triviaQuestions[currentTriviaIndex].answer;
+
+            if (userAnswer === correctAnswer) {
+                score++;
+                showModal("¡Correcto!", "¡Excelente! Has respondido correctamente.");
+            } else {
+                showModal("Incorrecto", `La respuesta correcta era: ${correctAnswer}`);
+            }
+
+            document.querySelectorAll('.trivia-option-btn').forEach(button => {
+                button.disabled = true;
+                if (button.dataset.answer === correctAnswer) {
+                    button.style.backgroundColor = 'rgba(0, 255, 0, 0.5)';
+                } else if (button.dataset.answer === userAnswer) {
+                    button.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+                }
+            });
+
+            currentTriviaIndex++;
+            setTimeout(renderTriviaQuestion, 1500); // Esperar un poco antes de la siguiente pregunta
+        }
+
+        function endTrivia() {
+            triviaGameEl.innerHTML = `<div class="p-4 bg-white/10 rounded-lg text-center"><p class="font-bold text-lg">Trivia Finalizada</p><p class="mt-2">Tu puntuación final: ${score} de ${triviaQuestions.length}</p><button id="restart-trivia" class="btn-primary p-2 mt-4 rounded-lg">Reiniciar</button></div>`;
+            document.getElementById('restart-trivia').addEventListener('click', startTrivia);
+        }
+
+        // ----------------------------------------------------
+        // Lógica de Testimonios (Impacto)
+        // ----------------------------------------------------
+        const shareTestimonyBtn = document.getElementById('share-testimony');
+        const testimonyFormEl = document.getElementById('testimony-form');
+        const testimonyTextarea = document.getElementById('testimony-text');
+        const submitTestimonyBtn = document.getElementById('submit-testimony');
+        const testimonialsListEl = document.getElementById('testimonials-list');
+
+        shareTestimonyBtn.addEventListener('click', () => {
+            testimonyFormEl.classList.toggle('hidden');
+        });
+
+        submitTestimonyBtn.addEventListener('click', addTestimony);
+
+        async function addTestimony() {
+            if (!userId) {
+                showModal("Error", "No se puede compartir testimonios sin conexión.");
+                return;
+            }
+            const testimonyText = testimonyTextarea.value.trim();
+            if (testimonyText) {
+                const testimonialsRef = collection(db, "artifacts", appId, "public", "data", "testimonies");
+                try {
+                    await addDoc(testimonialsRef, {
+                        userId: userId,
+                        text: testimonyText,
+                        timestamp: serverTimestamp(),
+                        userTag: `Usuario #${userId.substring(0, 4)}`
+                    });
+                    testimonyTextarea.value = '';
+                    testimonyFormEl.classList.add('hidden');
+                    showModal("Testimonio Publicado", "¡Gracias por compartir tu historia! Es una inspiración para la comunidad.");
+                } catch (e) {
+                    console.error("Error adding testimony: ", e);
+                    showModal("Error de testimonio", "No se pudo publicar el testimonio.");
+                }
+            }
+        }
+
+        function setupTestimonialsListener() {
+            const q = query(collection(db, "artifacts", appId, "public", "data", "testimonies"));
+            onSnapshot(q, (snapshot) => {
+                const testimonials = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                testimonials.sort((a, b) => b.timestamp?.seconds - a.timestamp?.seconds);
+                testimonialsListEl.innerHTML = '';
+                testimonials.forEach(testimony => {
+                    const testimonyEl = document.createElement('div');
+                    testimonyEl.className = 'p-3 bg-white/10 rounded-lg mb-2';
+                    testimonyEl.innerHTML = `<p class="text-sm font-bold">${testimony.userTag}</p><p class="text-white/80 text-sm mt-1">"${testimony.text}"</p>`;
+                    testimonialsListEl.appendChild(testimonyEl);
+                });
+            });
+        }
+
+        // ----------------------------------------------------
+        // Cita Bíblica del día
+        // ----------------------------------------------------
+        function displayBibleQuote() {
+            const quotes = [
+                "Proverbios 3:5-6 - 'Confía en el Señor de todo corazón, y no en tu propia inteligencia. Reconócelo en todos tus caminos, y él allanará tus sendas.'",
+                "Juan 3:16 - 'Porque tanto amó Dios al mundo, que dio a su Hijo unigénito, para que todo el que cree en él no se pierda, sino que tenga vida eterna.'",
+                "Filipenses 4:13 - 'Todo lo puedo en Cristo que me fortalece.'",
+                "Romanos 8:28 - 'Sabemos que Dios dispone todas las cosas para el bien de quienes lo aman, los que han sido llamados de acuerdo con su propósito.'",
+                "Salmos 23:1 - 'El Señor es mi pastor, nada me falta.'"
+            ];
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('bible-quote').innerText = randomQuote;
+        }
+
+        // ----------------------------------------------------
+        // Lógica de Multimedia (Inspiración)
+        // ----------------------------------------------------
+        const videoCarousel = document.getElementById('video-carousel');
+        const prevBtn = document.getElementById('prev-video');
+        const nextBtn = document.getElementById('next-video');
+
+        function loadVideos() {
+            videoUrls.forEach(url => {
+                const videoHtml = `
+                    <div class="video-item rounded-xl overflow-hidden shadow-lg aspect-video flex-none">
+                        <iframe class="w-full h-full" src="${url}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                `;
+                videoCarousel.insertAdjacentHTML('beforeend', videoHtml);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            videoCarousel.scrollBy({ left: -videoCarousel.clientWidth, behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            videoCarousel.scrollBy({ left: videoCarousel.clientWidth, behavior: 'smooth' });
+        });
+
+        // ----------------------------------------------------
+        // Inicialización y eventos
+        // ----------------------------------------------------
+        window.onload = function() {
+            initializeFirebase();
+            displayBibleQuote();
+            loadVideos();
+            lucide.createIcons();
+        };
+
+        // Eventos de pestañas
+        document.getElementById('tab-surveys').addEventListener('click', () => switchTab('surveys-section'));
+        document.getElementById('tab-trivia').addEventListener('click', () => switchTab('trivia-section'));
+        document.getElementById('tab-testimonials').addEventListener('click', () => switchTab('testimonials-section'));
+        document.getElementById('tab-chat').addEventListener('click', () => switchTab('chat-section'));
+        document.getElementById('tab-media').addEventListener('click', () => switchTab('media-section'));
+    </script>
+</body>
+</html>
